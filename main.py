@@ -21,8 +21,8 @@ class Game(Widget):
     def __init__(self, path, **kw):
         super().__init__(**kw)
         self.bp, self.s, self.H, self.hold = path, 1.0, 177.0, {}
-        self.snd = {n: SoundLoader.load(os.path.join(D, 'sounds', n + '.wav'))
-                    for n in ENG + ('beep', 'go', 'crash', 'ping')}
+        self.snd = {n: SoundLoader.load(os.path.join(D, n + '.wav'))
+            for n in ENG + ('beep', 'go', 'crash', 'ping')}
         try: self.best = int(open(path).read())
         except Exception: self.best = 0
         self.hud = Label(bold=True, halign='left', valign='middle')
